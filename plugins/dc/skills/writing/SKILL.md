@@ -1,6 +1,6 @@
 ---
 name: writing
-description: 'Use when writing or editing markdown files, PR descriptions, code comments, or documentation. Also use when producing commit bodies, README updates, or deciding whether content should be a table, list, or paragraph. Triggers: "format this", "write a PR description", "one sentence per line", "markdown convention", "writing style", "fix formatting", "paragraph spacing", "trailing spaces", "table or list".'
+description: 'Use when writing or editing Markdown: a README, documentation, a pull request description, a commit body or a code comment. Load it before you format, also for a short snippet. Also use when deciding between a table, a list and a paragraph. Triggers: "format this", "fix the formatting", "one sentence per line", "markdown convention", "write a PR description", "paragraph spacing", "trailing spaces", "table or list".'
 ---
 
 # Markdown Writing Convention

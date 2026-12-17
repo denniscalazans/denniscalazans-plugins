@@ -1,6 +1,6 @@
 ---
 name: distill
-description: 'Use when the user asks to distill, extract key insights, or restructure content for clarity. Also use when the user shares a brainstorm, thought dump, meeting notes, or long-form content and wants it transformed into a reader-friendly format. Triggers: "distill this", "extract insights", "make this clearer", "restructure for readability", "summarize this", "TL;DR", "key takeaways", "simplify this text", "clean this up", "organize my notes", "break this down".'
+description: 'Use when the user asks to distill content, extract the key insights, or organize notes. Also use when the user shares a brainstorm, a thought dump, meeting notes or long content and wants the knowledge in it, complete and in a better order. Triggers: "distill this", "extract insights", "key takeaways", "summarize this", "TL;DR", "organize my notes", "restructure for readability", "break this down".'
 ---
 
 # Distill

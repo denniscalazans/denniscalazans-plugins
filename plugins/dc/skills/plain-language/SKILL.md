@@ -1,13 +1,6 @@
 ---
 name: plain-language
-description: >
-  Applies strict plain-language writing rules to any content.
-  Use this skill whenever the user asks to write, edit, review, clean, or improve
-  any text — emails, reports, presentations, announcements, web copy, documentation,
-  READMEs, or any written content. Also triggers on: "clean this text",
-  "make this clearer", "rewrite this", "simplify", "plain language",
-  "too wordy", "shorten this", or when the user pastes text and
-  asks for improvements.
+description: 'Use when the user asks for plain language, or wants a text shorter and stripped to the facts: an announcement, an email, web copy, a report, a presentation or a README. Load it before you edit, also when the text is one paragraph, because the rules are strict: very short sentences, active voice, no filler words, no decoration. Triggers: "plain language", "linguagem simples", "too wordy", "shorten this", "cut this down", "simplify this text", "clean this text", "encurta esse texto".'
 ---
 
 # plain language
