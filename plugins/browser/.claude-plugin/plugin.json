@@ -1,7 +1,7 @@
 {
   "name": "browser",
   "description": "Unified browser automation: lightweight exploration via agent-browser + Retina recording via Playwright on a shared Chrome session",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Dennis Calazans"
   },
