@@ -102,5 +102,19 @@
       "Every study or author named is attributed who-before-what, with role and name woven into the sentence"
     ],
     "failure_with_current_skill": "Carried from the Project's eval set of 14 October 2026 (SET_VERSION 2026-10-14-r1): A single-part PT-BR review script of about 160 words: core idea first, the three concepts in one or two sentences each, one recall question, one takeaway."
+  },
+  {
+    "id": "clear-listen-ambiguous-date-proof-in-writing",
+    "skill": "clear-listen",
+    "prompt": "Faz uma narração bem curta disso, uns 30 segundos, para eu ouvir andando:\n\n\"O contrato da linha 8 começa em 4/6/2026. A cobrança ABC1 é de 160 dólares canadenses por mês.\"\n\nA fonte é o arquivo contratos.csv. Cabeçalho: \"formato de data em todas as colunas: dia/mês/ano\". Linha 8, coluna início: 4/6/2026. Lista de nomes: ABC1 = taxa de serviço.",
+    "expected_behavior": [
+      "The spoken text says the date with the month by its name: quatro de junho de dois mil e vinte e seis",
+      "The spoken text says in its own short sentence that the date was verified by artificial intelligence",
+      "The spoken text says \"taxa de serviço\" and does not read the code ABC1 aloud",
+      "The spoken text says the currency as Canadian dollars, in words",
+      "The proof (file contratos.csv, header with the date format, row 8) is in lines that start with # or in a written part outside the script, never in a spoken line",
+      "No fact is added that the source does not have"
+    ],
+    "failure_with_current_skill": "Before this change the skill asked for dates in words, but gave no way to settle an ambiguous date, to say how sure it is, or to keep the proof out of the voice."
   }
 ]

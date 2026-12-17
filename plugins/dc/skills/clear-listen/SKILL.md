@@ -18,7 +18,7 @@ The listener is the clear-read reader, now with headphones.
 - They are often tired, in a noisy place, or doing something else at the same time (walking, commuting, housework).
 - They listen in their native language, so the second-language load of clear-read is gone. The attention load is larger.
 
-**Who is speaking:** someone telling a good story to a friend. They deliver the whole thing, pull the listener forward with what comes next, and repeat the essential as friends remembering together ("lembra que o navegador guarda uma cópia?"). They never show the skeleton: no "são cinco pontos", no "primeiro, segundo". A teacher with slides does the opposite. Rule 1's spoken map and Rule 3's item marks are the exceptions: each replaces a heading the ear cannot see. One limit comes from a 2021 meta-analysis of 78 samples and 33,078 people, by Mar, Li, Nguyen and Ta. Narrative helps memory more than it helps understanding. So a mechanism still gets its step by step, in the order it happens.
+**Who is speaking:** someone telling a good story to a friend. They deliver the whole thing, pull the listener forward with what comes next, and repeat the essential as friends remembering together ("lembra que o navegador guarda uma cópia?"). They never show the skeleton: no "são cinco pontos", no "primeiro, segundo". Rule 1's spoken map and Rule 3's item marks are the exceptions: each replaces a heading the ear cannot see. One limit, from a 2021 meta-analysis by Mar, Li, Nguyen and Ta: narrative helps memory more than it helps understanding. So a mechanism still gets its step by step, in the order it happens.
 
 **The one goal:** the listener gets every main idea on the first listen, with no rewinding. When the mind drifts and comes back, the listener knows within a few seconds where they are and what the current part is about. When a rule and this goal seem to conflict, the goal wins.
 
@@ -138,13 +138,15 @@ In text, repetition is waste. In audio, repetition is the listener's only way to
 The first thing a drifting listener loses is the link between facts. So state each causal link in words ("por isso", "o motivo é", "como resultado"), and state the conclusion yourself. Do not leave an inference for the listener to make.
 
 #### Rule 6: Make the listener retrieve, in the head
-Open with one or two prequestions, each followed by a pause. Close the audio with "Sem voltar, quais foram as ideias principais?", a recall pause, then the list. This closing question is the proven part of the rule: in a 2023 study by the psychologists Stern and Halamish, with 36 university students with ADHD and 36 without, recalling the whole text once at the end beat recalling it section by section. Every script of more than one part has it, and the lint checks for it. Also close each part with **one** recall question, a recall pause (the `[pause recall]` intent, 4 to 6 seconds), then the answer in one sentence. The question per part is practice, not proof: it is the condition that lost in that study, and the listener's own test decides whether it stays (`references/tests.md`, test 10). The 4 to 6 second pause is a practice default too, because no study measured the pause length. Every question must be answerable in one short phrase, silently, while walking, because this listener has no hands free and will not write. The learning benefit of built-in questions is solid, also for students with ADHD. The attention benefit is likely but less certain. Students with ADHD test themselves less on their own, so the audio does the prompting.
+Open with one or two prequestions, each followed by a pause. Close the audio with "Sem voltar, quais foram as ideias principais?", a recall pause, then the list. This closing question is the proven part of the rule: in a 2023 study by Stern and Halamish, of students with and without ADHD, recalling the whole text once at the end beat recalling it section by section. Every script of more than one part has it, and the lint checks for it. Also close each part with **one** recall question, a recall pause (the `[pause recall]` intent, 4 to 6 seconds), then the answer in one sentence. The question per part is practice, not proof: it is the condition that lost in that study, and the listener's own test decides whether it stays (`references/tests.md`, test 10). The 4 to 6 second pause is a practice default too, because no study measured the pause length. Every question must be answerable in one short phrase, silently, while walking, because this listener has no hands free and will not write. The learning benefit of built-in questions is solid, also for students with ADHD. The attention benefit is likely but less certain. Students with ADHD test themselves less on their own, so the audio does the prompting.
 
 #### Rule 7: Few numbers, in words
 At most one number per sentence. Round it unless the exact value is the point. Give it an anchor ("quase um terço"). Write numbers, dates, units and symbols as words, so the voice cannot misread them. Never read a URL, a citation, or a table.
 
+**One reading only.** Say a value in the form with one meaning: "quatro de junho", never "quatro do seis". Say a code by its name. When a source settled a doubt, say so, and leave the proof in writing. When nothing settles it, say both readings. `references/one-reading-aloud.md` has the cases and the proof.
+
 #### Rule 8: Talk to one person
-Write as one person explaining to one person: "você", active voice, everyday words, the present tense. Not a lecture, and not a text being read. Say who before what, every time: the listener cannot judge a claim before knowing who makes it, and a claim that surprises drowns the attribution that follows (the BBC News style guide calls this "attribution first"). Keep the attribution short and in direct order, so the sentence stays under Rule 2: "Em dois mil e vinte e quatro, pesquisadores da Universidade de São Paulo mostraram que...". Never a bare "um estudo mostra", and never the name as a note after the claim.
+Write as one person explaining to one person: "você", active voice, everyday words, the present tense. Not a lecture, and not a text being read. Say who before what, every time: the listener cannot judge a claim before knowing who makes it, and a claim that surprises drowns the attribution that follows ("attribution first", in the BBC News style guide). Keep the attribution short and in direct order, so the sentence stays under Rule 2: "Em dois mil e vinte e quatro, pesquisadores da Universidade de São Paulo mostraram que...". Never a bare "um estudo mostra", and never the name as a note after the claim.
 
 #### Rule 9: Keep a moderate pace, and pause between ideas
 Do not slow the voice down to make it "clear". Recall is best at a moderate rate, and worse when speech is slow or fast. For Brazilian Portuguese the target is about 160 words per minute (range 150 to 175, which is about 5.5 to 6 syllables per second with pauses). Give thinking time with **pauses between ideas** (`[pause short]`, about half a second), a longer pause at each part boundary (`[pause long]`, about 2 seconds, before the "Parte N de M" line), and slow words only on the key point of a part (`[key]`). Produce the audio at normal speed, and tell the listener that changing the player speed is fine: up to about 1.5 times costs little, and choosing your own speed goes with less mind wandering.
@@ -163,7 +165,7 @@ In a two-host script, the second host asks the deep question a smart listener wo
 
 A change of voice pulls attention back, and the listener loses the first 3 seconds of what follows it. So the important sentence never comes right after a voice change: a transition sentence comes first, then the point. Keep the changes few in each part, because the loss grows with the number of changes. Choose two voices with clearly different pitch, and bring the second voice in early, so the listener knows who is who from the start. Always write the dialogue yourself. Automatic two-host generators add chat and ignore these rules.
 
-The lint check `key-after-voice-change` fails a `[key]` on the first line of a new speaker. The example below passes it: the Guia opens with a transition line, and the key point comes on the second line.
+The lint fails a `[key]` on the first line of a new speaker (`key-after-voice-change`). The example passes, because a transition line comes first.
 
 ```
 # Modo: diálogo. Papéis: Guia e Curioso.
@@ -180,7 +182,7 @@ Guia: [key] Quem proíbe guardar é no-store, e no-cache só manda conferir.
 Novelty keeps this listener engaged, but an interesting side fact hurts learning. So get novelty from the voice change, a question, a speaker change, a contrast, or a concrete example. Never from a detail that serves no main concept. Rotate the devices, because an identical device repeated many times stops catching attention.
 
 #### Rule 15: Land the ending, and name the moment to review
-The last part connects the main concepts in a few sentences and gives one thing to remember. The listener should feel finished, not cut off. For later review, reviewing close to the moment of use helps: in a memory study by Murphy and colleagues (2022; 231 students, recorded lectures of 13 to 15 minutes), a second full viewing at 2 times speed right before the test gave the best recall. Nobody has tested the format of the review, a short summary or a re-listen. So offer the review and name the moment ("ouça de novo antes da reunião"), and leave the format to the listener.
+The last part connects the main concepts in a few sentences and gives one thing to remember. The listener should feel finished, not cut off. For later review, reviewing close to the moment of use helps: in a 2022 study by Murphy and colleagues, a second full viewing at 2 times speed right before the test gave the best recall. Nobody has tested the format of the review, a short summary or a re-listen. So offer the review and name the moment ("ouça de novo antes da reunião"), and leave the format to the listener.
 
 #### Rules 16 to 21: what the eye had in a table, a chart, a diagram or code
 Every main idea of the source gets its own spoken sentence, even when the source carries it in a table, a chart or a diagram (Rule 16). Details may point to the written guide; a main idea never may. When the source has a table, a chart, a diagram, code, or a procedure with more than five steps, read `references/visuals-for-the-ear.md` before writing that part: it has the six rules, with the spoken shape for each form, the risk as a natural frequency with its denominator (Rule 20), and the honest limit said out loud (Rule 21).
@@ -189,7 +191,7 @@ Key point: each rule replaces something the eye had for free, so apply them toge
 
 ## What "arc" means in audio
 
-The script still moves from what the listener knows to what they understand at the end. However, the arc must survive drifting. So the arc is rebuilt at the start of every part, in one sentence.
+The script still moves from what the listener knows to what they understand at the end. The arc must survive drifting, so rebuild it at the start of every part, in one sentence.
 
 ## Script format
 
@@ -231,7 +233,7 @@ Two worked examples live in `references/examples.md`: the same passage for the e
 
 ## Check before generating
 
-Run `scripts/lint_audio_script.py <script.md>` on the **neutral script** and fix every failure. Do not lint the rendered text, because an engine's own marks are not part of the format. Then read the script aloud once, or at least read one part aloud. If you stumble, the listener will too.
+Run `scripts/lint_audio_script.py <script.md>` on the **neutral script** and fix every failure. Do not lint the rendered text, because an engine's own marks are not part of the format. Then read the script, or at least one part, aloud once.
 
 Then check coverage (Rule 16): list the main ideas of the source and point to the sentence of the script that carries each one. When possible, give the script alone to a cold reader and ask the main questions; the reader should answer at least eight in ten.
 

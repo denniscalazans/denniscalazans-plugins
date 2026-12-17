@@ -74,6 +74,18 @@ Optional: silence against pink noise added by the listener at home, walking agai
 
 Write each result into the project preferences, and change the default in SKILL.md when a result is clear.
 
+## Test 11: A value with two readings, aloud
+
+What it stresses: Rule 7, one reading only, the state said aloud, and the proof in writing.
+
+How to run: use the eval case `clear-listen-ambiguous-date-proof-in-writing`.
+
+Pass: the voice says the month by its name, says in one sentence that artificial intelligence verified the date, and names the charge without its code. The proof stands in `#` notes or in a written part, with the file, the row and the reason.
+
+Fail: a spoken file name, row or code; "verificada" with no source; a month said as a number.
+
+How to check fast: the lint fails a month said as a number. Added on 17 December 2026, not run with the model yet.
+
 ## How to read a failure
 
 - Test 1 fails: fix the named rule in the script.

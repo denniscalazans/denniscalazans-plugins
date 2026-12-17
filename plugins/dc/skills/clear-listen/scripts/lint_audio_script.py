@@ -19,7 +19,8 @@ key-after-voice-change reads those labels.
 square bracket, any part marker, any bare ordinal ("Primeiro,", "Second,"), any numbered or
 bulleted line, and any heading. It also fails a turn of more than 6 sentences, and a turn of
 more than 3 sentences that does not end with a question. The sentence checks (length,
-parentheses, digits, symbols, dashes, backward references, relative risk) run in both modes.
+parentheses, digits, symbols, dashes, backward references, relative risk, a date
+with the month as a number) run in both modes.
 
 As a module: lint(text, max_words=20, part_chars=4800, conversa=False) returns the list of problems.
 Tests: test_lint_audio_script.py in this directory.
@@ -44,6 +45,11 @@ LEGACY_INTENTS = {"short pause": "pause short", "long pause": "pause long"}  # r
 NEUTRAL_INTENTS = TONE_INTENTS | PAUSE_INTENTS | {"key"} | set(LEGACY_INTENTS)
 INTENT_PREFIXES = ("say:", "stress:", "perform:")
 SLOW_INTENTS = {"key", "pause long"}
+
+# Rule 7: a date said with the month as a number ("quatro do seis de dois mil e vinte e seis").
+_MONTH_NUMBER = r"(?:um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)"
+SPOKEN_NUMERIC_DATE = re.compile(
+    r"\b(?:do|barra) (?:zero )?" + _MONTH_NUMBER + r" (?:de|do|barra) (?:dois mil|mil novecentos|vinte)\b", re.I)
 
 # Rule 20: a relative risk needs its base in the same sentence.
 RELATIVE_RISK = re.compile(
@@ -90,6 +96,8 @@ def sentence_checks(n, spoken, max_words, problems):
             problems.append(f"line {n}: sentence has {len(words)} words (max {max_words}): {sent[:60]}...")
         if RELATIVE_RISK.search(sent) and not RISK_BASE.search(sent):
             problems.append(f"line {n}: relative risk without its base. Say it as \"treze em cada cem\": {sent[:60]}...")
+    if SPOKEN_NUMERIC_DATE.search(spoken):
+        problems.append(f"line {n}: date with the month as a number. Say the name of the month, so the date has one reading.")
     if re.search(r"[()]", spoken):
         problems.append(f"line {n}: parentheses cannot be heard. Make the aside its own sentence.")
     if re.search(r"\d", spoken):
