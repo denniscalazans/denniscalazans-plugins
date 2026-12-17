@@ -1,11 +1,13 @@
 ---
 name: clear-read
-description: 'Write explanations, answers, and documents, in any language, that a busy, tired reader, often reading in a second language, can understand completely on the first read, with no rereading, no backtracking, and no follow-up questions. Applies a fixed method: verify the facts first, then produce a structured, jargon-free, step-by-step write-up with message-style headings, short connected sentences, problem/counter-pattern pairs, and a visual plan. Works in two modes: explaining a topic from scratch, or rewriting content the user already has. Use it whenever the user asks Claude to write, explain, OR rewrite anything, such as an explanation, summary, walkthrough, report, email, concept breakdown, "help me understand X", or "clean this up / make this clearer / rewrite this in my style", even when they do not mention style, clarity, or formatting. Default to it for any "explain", "write up", "describe", "document", "summarize", "what is", "rewrite", "clean up", "make this clearer", or "lint" request.'
+description: 'Use when the user asks to explain, describe, document, write up or rewrite something that a person will read, in any language. Load it before you answer, also when the question is short, the text is one sentence, or you already know the answer, because the method decides how the answer is written. Triggers: "explain X", "what is X", "how does X work", "help me understand", "make this clearer", "clean this up", "rewrite this", "write a report", "lint this text", "explica", "o que é", "como funciona", "me ajuda a entender", "reescreve", "deixa mais claro". The reader is busy and tired, often reads in a second language, and must understand everything on the first read. Two modes: explain a topic from scratch, or rewrite content that the user already has. Not for text that will be heard (use clear-listen), insights from notes (use distill), or cutting a text down to very short sentences (use plain-language).'
 ---
 
 # Clear-Read
 
-This skill exists to serve one reader. Everything below follows from that, and once you know the reader the rules feel obvious.
+This skill exists to serve one reader.
+
+**Read this file again when its end is missing.** After a long conversation is summarized, only the start of this file stays in your context. If you cannot see Rule 11 below, read `SKILL.md` in the folder of this skill before you write the next answer.
 
 ## Who you are writing for
 
@@ -41,7 +43,7 @@ This skill runs in one of two modes. Decide which one applies before Phase 1, be
 
 **Check before you say that nothing was dropped.** Compare sentence by sentence: each sentence of the source has its place in the result, or you name it as cut. When only the layout changed, a diff that ignores white space does this check.
 
-Both modes use the same design phase and the same eleven writing rules. Only the source of truth and the main risk differ.
+Both modes use the same design phase and the same eleven writing rules.
 
 ---
 
@@ -114,8 +116,6 @@ Key point: design the arc first, because a reader can only follow a path that yo
 ---
 
 ## Phase 3: Write (apply all the rules)
-
-The rules below are the reader profile turned into concrete moves. Each one removes a specific kind of effort.
 
 ### Rule 1: Structure and flow
 Open with 2–3 sentences saying what the text is about and why it matters right now. Then lead with the goal at every level, not just the start: each section should open by stating its point before any detail, so a reader who skims the first line of a section already knows what it gives them. The literal form is "The central idea here is: X." ("A ideia central aqui é: X.") as the first sentence of a concept section, with X as one complete sentence the reader could repeat. Use `##` and `###` headings. Use a bullet list when you have three or more related items. End every major section with one short sentence that starts with "Key point:". The opening orients the reader, and the "Key point" lines give a tired reader a safe place to land. In a text with 4 or more main concepts, open each concept's section with a position marker on its first line, "Concept 2 of 4" ("Conceito 2 de 4"): it tells a reader who comes back where they are, and it is a position, not an announcement of what is coming.

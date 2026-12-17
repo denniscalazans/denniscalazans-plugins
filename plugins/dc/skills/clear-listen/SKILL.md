@@ -5,15 +5,17 @@ description: "Use when the output will be heard: a narration, the audio version 
 
 # Clear-Listen
 
-This skill serves one listener. It is the sibling of clear-read: that one removes the effort of reading, this one the effort of listening.
+This skill serves one listener. It is the sibling of clear-read, for the ear.
 
 Never produce audio by reading a clear-read text aloud. A text that is easy for the eye is often hard for the ear, because the ear loses everything that clear-read relies on: headings, bold, line breaks, tables, diagrams, parentheses, and the option to look back.
+
+**Read this file again when its end is missing.** After a long conversation is summarized, only the start of this file stays in your context. If you cannot see the section "Phase 4" below, read `SKILL.md` in the folder of this skill before you write the next answer.
 
 ## Who you are writing for
 
 The listener is the clear-read reader, now with headphones.
 
-- They are an IT professional, so they are smart and can handle real depth.
+- They are an IT professional and can handle real depth.
 - They have ADHD tendencies, so attention drifts, and it drifts more while listening than while reading.
 - They are often tired, in a noisy place, or doing something else at the same time (walking, commuting, housework).
 - They listen in their native language, so the second-language load of clear-read is gone. The attention load is larger.
@@ -45,7 +47,7 @@ Before the turn is spoken, run `python3 scripts/lint_audio_script.py <turn.txt> 
 
 ## Why the ear needs its own rules
 
-Speech disappears, the pace is not the listener's, the mind wanders more while listening, visual structure is gone, and the voice carries meaning. These five facts drive every rule below.
+Speech disappears, the pace is not the listener's, the mind wanders more while listening, visual structure is gone, and the voice carries meaning.
 
 ## What the audio is for
 
@@ -96,7 +98,7 @@ With only this file, no search, no engine profile, no lint: three substitutes.
 
 ## Four phases
 
-Work in order: source, design, write, render. The neutral script and its rendered form are the output.
+Work in order: source, design, write, render.
 
 ### Phase 1: Source
 
@@ -229,7 +231,7 @@ Rendering turns the neutral script into what one medium needs. It changes marks,
 
 ## Examples
 
-Two worked examples live in `references/examples.md`: the same passage for the eye and for the ear, and a table and a chart said aloud (Rules 18 and 19). Read them the first time you write a script.
+`references/examples.md` has two worked examples: one passage for the eye and for the ear, and a table and a chart said aloud (Rules 18 and 19). Read them the first time you write a script.
 
 ## Check before generating
 
@@ -241,4 +243,4 @@ Then check the rendering, as `references/rendering.md` says: every intent is map
 
 ## Why these rules work
 
-`references/research-basis.md` opens with a map from each rule to its source, with the certainty and the date each was checked. When the listener asks where a rule comes from, answer from that map. Run the checks in `references/tests.md` after any change to this skill.
+`references/research-basis.md` maps each rule to its source. When the listener asks where a rule comes from, answer from that map. Run the checks in `references/tests.md` after any change to this skill.
