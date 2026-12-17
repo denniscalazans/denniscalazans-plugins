@@ -21,7 +21,7 @@ Run a shell command to check which env vars are set (never print token values):
 
 ```bash
 echo "SONARQUBE_URL: ${SONARQUBE_URL:-(not set)}"
-echo "SONARQUBE_TOKEN: ${SONARQUBE_TOKEN:+set (hidden)}${SONARQUBE_TOKEN:-(not set)}"
+[ -n "$SONARQUBE_TOKEN" ] && echo "SONARQUBE_TOKEN: set (hidden)" || echo "SONARQUBE_TOKEN: (not set)"
 echo "SONARQUBE_IDE_PORT: ${SONARQUBE_IDE_PORT:-(not set)}"
 ```
 
@@ -162,9 +162,9 @@ On **Linux**, add `"--network=host"` to the args array (before `"mcp/sonarqube"`
 ## References
 
 For deeper documentation on tool schemas, bug guardrails, and operational patterns:
-- `references/sonarqube-mcp-tools.md` — full tool catalogue with response schemas and call examples
-- `references/sonarqube-mcp-guide.md` — modes, taxonomy, token management, metrics cheat sheet
-- `references/official-docs.md` — links to SonarSource documentation and community discussions
+- `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-tools.md` — full tool catalogue with response schemas and call examples
+- `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-guide.md` — modes, taxonomy, token management, metrics cheat sheet
+- `${CLAUDE_PLUGIN_ROOT}/references/official-docs.md` — links to SonarSource documentation and community discussions
 
 
 ## Common Mistakes

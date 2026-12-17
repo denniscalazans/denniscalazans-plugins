@@ -75,7 +75,7 @@ If any quality gate condition failed, highlight it and show the threshold vs act
 ## Bug Guardrails
 
 - **Use `get_component_measures` for accurate counts** — `search_sonar_issues_in_projects` severity counts may not match the dashboard due to Clean Code taxonomy double-counting.
-  See `references/sonarqube-mcp-guide.md` for taxonomy details if the user asks about number discrepancies.
+  See `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-guide.md` for taxonomy details if the user asks about number discrepancies.
 
 ## Common Mistakes
 

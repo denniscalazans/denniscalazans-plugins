@@ -5,6 +5,9 @@
   "author": {
     "name": "Dennis Calazans"
   },
+  "homepage": "https://github.com/denniscalazans/denniscalazans-plugins/tree/main/plugins/code-quality",
+  "repository": "https://github.com/denniscalazans/denniscalazans-plugins",
+  "license": "MIT",
   "keywords": [
     "sonarqube",
     "code-quality",

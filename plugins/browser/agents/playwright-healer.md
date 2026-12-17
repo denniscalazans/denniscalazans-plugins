@@ -19,7 +19,7 @@ description: >
   user: "My recording flow broke after the Angular update."
   assistant: "I'll use the playwright-healer agent to update the selectors."
   </example>
-tools: Glob, Grep, Read, LS, Edit, MultiEdit, Write, Bash
+tools: Glob, Grep, Read, Edit, Write, Bash
 model: inherit
 color: orange
 ---

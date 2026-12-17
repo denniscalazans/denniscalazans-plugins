@@ -38,7 +38,7 @@ description: >
   The recorder agent reads it and translates to a recording flow — no need to repeat the interactions.
   </commentary>
   </example>
-tools: Glob, Grep, Read, LS, Edit, Write, Bash
+tools: Glob, Grep, Read, Edit, Write, Bash, Agent
 model: inherit
 color: orange
 ---

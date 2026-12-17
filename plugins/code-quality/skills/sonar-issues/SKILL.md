@@ -61,7 +61,7 @@ Showing 50 of 238 issues (page 1 of 5). Want me to fetch the next page?
 
 - **Use `ps=50` max** — `ps=500` exceeds the transport limit (~122K chars).
 - Severity counts from this tool may not match the dashboard due to Clean Code taxonomy multi-impact double-counting.
-  See `references/sonarqube-mcp-guide.md` for explanation.
+  See `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-guide.md` for explanation.
 
 ## Common Mistakes
 

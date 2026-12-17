@@ -177,7 +177,8 @@ describe("preflight.sh — version-drift classification", () => {
 
 describe("preflight.sh — STALE research-age check", () => {
   it("does not flag STALE for recent research", () => {
-    install({ builtFor: "2.50.1", researchedOn: "2026-06-14", installedVersion: "2.50.1" });
+    const today = new Date().toISOString().slice(0, 10);
+    install({ builtFor: "2.50.1", researchedOn: today, installedVersion: "2.50.1" });
     const r = runInstalledScript();
     assert.match(r.stdout, /STALE=no/);
   });
