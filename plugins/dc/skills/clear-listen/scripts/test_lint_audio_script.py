@@ -184,6 +184,24 @@ class ExistingChecks(unittest.TestCase):
         text = swap(CLEAN, "Isso não confere.", "As shown above, this is wrong.")
         self.assertEqual(len(only(lint.lint(text), "backward reference")), 1)
 
+    def test_7e_spoken_numeric_date(self):
+        for phrase in ("O contrato começa em quatro do seis de dois mil e vinte e seis.",
+                       "O contrato começa em quatro barra seis barra vinte e seis."):
+            text = swap(CLEAN, "Isso não confere.", phrase)
+            self.assertEqual(len(only(lint.lint(text), "month as a number")), 1, phrase)
+            self.assertEqual(len(only(lint.lint(phrase, conversa=True), "month as a number")), 1, phrase)
+
+    def test_7f_date_with_the_month_name_passes(self):
+        for phrase in ("O contrato começa em quatro de junho de dois mil e vinte e seis.", "O primeiro do grupo de vinte chegou.",
+                       "Essa data foi verificada por inteligência artificial."):
+            self.assertEqual(lint.lint(swap(CLEAN, "Isso não confere.", phrase)), [], phrase)
+
+    def test_7g_the_proof_stays_in_unspoken_notes(self):
+        path = os.path.join(HERE, "..", "references", "one-reading-aloud.md")
+        with open(path, encoding="utf-8") as f:
+            example = re.search(r"```\n(.*?)```", f.read(), re.S).group(1)
+        self.assertEqual(lint.lint(example + "Em que dia começa o contrato?\n"), [])
+
     def test_8_long_script_without_part_markers(self):
         line = "Esta frase enche o roteiro sem dizer nada de novo.\n"
         text = line * 100 + "Qual foi o ponto?\n"
