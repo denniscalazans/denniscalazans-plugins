@@ -15,7 +15,7 @@ RED/GREEN validation — cross-reference server issues with local analysis to se
 ## Prerequisite Check
 
 This skill requires IDE-connected mode (`analyze_file_list` available via `SONARQUBE_IDE_PORT`).
-If unavailable, inform the user and stop: "RED/GREEN verification requires IDE-connected mode with SonarQube for IDE running. See `references/sonarqube-mcp-guide.md` for setup."
+If unavailable, inform the user and stop: "RED/GREEN verification requires IDE-connected mode with SonarQube for IDE running. See `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-guide.md` for setup."
 
 ## Issue States
 
@@ -55,7 +55,7 @@ Delegate local analysis to a subagent:
 Delegate cross-referencing to a subagent:
 
 1. Subagent reads both JSONL files (`server-issues.jsonl` and `local-findings.jsonl`).
-2. Subagent applies the matching algorithm from `references/sonarqube-mcp-tools.md`:
+2. Subagent applies the matching algorithm from `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-tools.md`:
 
 ```
 same_file   = local_finding.filePath ends with server_issue.component.split(':')[1]
@@ -105,7 +105,7 @@ The server didn't flag them because they are outside the PR diff scope (only cha
 - Local findings have no `rule` field — match by message text.
 - Line tolerance ±5 accounts for local edits shifting lines.
 - Always use subagents for issue collection and local analysis — the main context must never see raw MCP JSON.
-  See `references/sonarqube-mcp-tools.md` for the subagent return contract.
+  See `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-tools.md` for the subagent return contract.
 
 ## Common Mistakes
 

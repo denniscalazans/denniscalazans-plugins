@@ -5,6 +5,9 @@
   "author": {
     "name": "Dennis Calazans"
   },
+  "homepage": "https://github.com/denniscalazans/denniscalazans-plugins/tree/main/plugins/browser",
+  "repository": "https://github.com/denniscalazans/denniscalazans-plugins",
+  "license": "MIT",
   "keywords": [
     "browser",
     "agent-browser",

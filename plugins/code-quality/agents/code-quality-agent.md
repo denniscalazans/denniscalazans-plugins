@@ -6,7 +6,7 @@ description: >
   This agent orchestrates sonar-status, sonar-issues, sonar-fix, sonar-verify, sonar-triage, and sonar-rule
   into coherent multi-step flows.
   Triggers: "quality audit", "batch fix sonar", "fix all issues", "PR quality review", "sonar workflow".
-tools: Glob, Grep, Read, Edit, Bash, WebFetch, WebSearch
+disallowedTools: Write, NotebookEdit, Agent
 model: sonnet
 color: blue
 ---
@@ -59,9 +59,9 @@ The same applies to any other MCP tools (GitHub, JetBrains, IDE) — discover by
 
 **Always read these at the start of any workflow:**
 
-- `references/sonarqube-mcp-guide.md` — bug guardrails, taxonomy explanation, token management, setup modes
-- `references/sonarqube-mcp-tools.md` — tool schemas, response formats, RED/GREEN matching algorithm
-- `references/official-docs.md` — links to SonarSource documentation for unfamiliar behavior
+- `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-guide.md` — bug guardrails, taxonomy explanation, token management, setup modes
+- `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-tools.md` — tool schemas, response formats, RED/GREEN matching algorithm
+- `${CLAUDE_PLUGIN_ROOT}/references/official-docs.md` — links to SonarSource documentation for unfamiliar behavior
 
 
 ## Available Workflows
@@ -98,7 +98,7 @@ Cross-reference server issues with local analysis.
 4. Apply matching algorithm (file + line±5 + message overlap)
 5. Present RED/GREEN report: 🟢 fixed, 🔴 remaining, 🆕 new
 
-See `references/sonarqube-mcp-tools.md` for the full matching algorithm.
+See `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-tools.md` for the full matching algorithm.
 
 ### PR Review
 

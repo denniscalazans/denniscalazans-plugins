@@ -124,8 +124,8 @@ If orphaned containers are found:
 ## References
 
 For background on port allocation, multi-IDE setup, and the embedded server architecture:
-- `references/sonarqube-mcp-guide.md` — "Multi-IDE Setup — Full Panorama" section
-- `references/official-docs.md` — "SonarQube for IDE" and "Source Code References" sections
+- `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-guide.md` — "Multi-IDE Setup — Full Panorama" section
+- `${CLAUDE_PLUGIN_ROOT}/references/official-docs.md` — "SonarQube for IDE" and "Source Code References" sections
 
 
 ## Common Mistakes

@@ -80,7 +80,7 @@ If the user is fixing multiple issues in a batch, suggest running `sonar-verify`
 
 - When verifying, `analyze_file_list` returns only 4 fields (no `rule` key).
   Match by file + line(±5) + message text.
-- See `references/sonarqube-mcp-tools.md` for the full matching algorithm.
+- See `${CLAUDE_PLUGIN_ROOT}/references/sonarqube-mcp-tools.md` for the full matching algorithm.
 
 ## Common Mistakes
 

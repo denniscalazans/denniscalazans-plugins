@@ -46,6 +46,22 @@ plugins/<name>/
 npm test
 ```
 
+**Check every plugin against the current Claude Code rules:**
+
+```bash
+npm run validate
+```
+
+It needs the `claude` command. It fails on any warning, and on a missing README or license.
+
+**Measure a skill before and after a change:**
+
+```bash
+claude plugin eval plugins/dc --ablation none --runs 2 --no-publish --case "clear-read-*"
+```
+
+Each run is a real Claude session on your own account.
+
 **Run versioning script tests only:**
 
 ```bash
@@ -55,7 +71,7 @@ npm run test:scripts
 **Install a plugin locally:**
 
 ```bash
-/plugins install <name>@denniscalazans-plugins
+/plugin install <name>@denniscalazans-plugins
 ```
 
 ## Current Plugins
@@ -166,11 +182,16 @@ description: >
 
 Field rules:
 
-- **name** + **description** combined must be under 1024 characters
+- **name** is the same as the directory name, because `name` sets the last part of the command
+- **description** stays under 1024 characters, the limit of the Agent Skills standard. Claude Code cuts the listing at 1536
+- The description is in the context of every session, so keep it short and put the main use first
+- Two skills never share a trigger phrase, because Claude then picks one at random
 - **description** starts with "Use when..." -- triggering conditions only, not workflow summary
 - Third person, technology-agnostic language
 - Include symptom keywords for discoverability
 - Optional: `allowed-tools`, `argument-hint`
+- A file at the plugin root is `${CLAUDE_PLUGIN_ROOT}/references/x.md`. A file of the skill is `references/x.md`
+- Keep `SKILL.md` under 500 lines, and the essential rules in its first 5,000 tokens. After Claude Code summarizes a long conversation, only that part of the skill comes back
 
 ## Agent Frontmatter
 
@@ -189,7 +210,8 @@ color: <pink|blue|green|orange|purple>
 - Start with "Use when..." or "Use this agent when..."
 - Describe **triggering conditions**, not workflow steps
 - Include concrete keyword triggers
-- Add `<example>` blocks showing user message -> assistant action -> agent output
+- Keep the description of an agent under about 600 characters, and put the `<example>` blocks in the body. The description is in the context of every session, and the body loads only when the agent runs
+- An agent cannot use `AskUserQuestion`. List `Agent` in `tools` when it starts another agent. A `tools` list also removes the MCP tools, so use `disallowedTools` when the agent needs them
 - No workflow summaries in the description -- that belongs in the body
 
 ## Skill Body Structure
@@ -210,6 +232,9 @@ color: <pink|blue|green|orange|purple>
   "description": "<one-line description>",
   "version": "1.0.0",
   "author": { "name": "Dennis Calazans" },
+  "homepage": "https://github.com/denniscalazans/denniscalazans-plugins/tree/main/plugins/<name>",
+  "repository": "https://github.com/denniscalazans/denniscalazans-plugins",
+  "license": "MIT",
   "keywords": ["keyword1", "keyword2"]
 }
 ```
@@ -227,7 +252,11 @@ color: <pink|blue|green|orange|purple>
 
 3. Create skills under `plugins/<name>/skills/<skill-dir>/SKILL.md`.
 
-4. Commit and install:
+4. Write `plugins/<name>/README.md`: what it is for, the commands with an example, what it needs, and what its hooks do.
+
+5. Run `npm test` and `npm run validate`.
+
+6. Commit and install:
 
 ```bash
 git add -A && git commit -m "Add <name> plugin with <skill> skill"

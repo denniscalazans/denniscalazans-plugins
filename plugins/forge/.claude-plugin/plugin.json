@@ -1,8 +1,13 @@
 {
   "name": "forge",
-  "description": "Codebase support toolkit — task lifecycle, codebase investigation, and adversarial implementation pipeline",
+  "description": "Codebase support toolkit: task lifecycle, codebase investigation, and adversarial implementation pipeline",
   "version": "1.0.0",
-  "author": { "name": "Dennis Calazans" },
+  "author": {
+    "name": "Dennis Calazans"
+  },
+  "homepage": "https://github.com/denniscalazans/denniscalazans-plugins/tree/main/plugins/forge",
+  "repository": "https://github.com/denniscalazans/denniscalazans-plugins",
+  "license": "MIT",
   "keywords": [
     "forge",
     "start",

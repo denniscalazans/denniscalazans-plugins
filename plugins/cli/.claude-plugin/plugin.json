@@ -1,10 +1,13 @@
 {
   "name": "cli",
-  "description": "Teach Claude any CLI tool and convert that knowledge into reusable skills — research a tool's full surface into a bundle, then package it into a safe, version-aware per-tool skill",
+  "description": "Teach Claude any CLI tool and convert that knowledge into reusable skills: research a tool into a bundle, then package it into a safe, version-aware per-tool skill",
   "version": "1.0.0",
   "author": {
     "name": "Dennis Calazans"
   },
+  "homepage": "https://github.com/denniscalazans/denniscalazans-plugins/tree/main/plugins/cli",
+  "repository": "https://github.com/denniscalazans/denniscalazans-plugins",
+  "license": "MIT",
   "keywords": [
     "learn-a-cli",
     "cli-as-skill",

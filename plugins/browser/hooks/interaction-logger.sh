@@ -67,7 +67,8 @@ fi
 
 # Build the log entry
 TS=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-TOOL_RESULT=$(echo "$INPUT" | jq -r '.tool_result // empty')
+# The result of a Bash call is an object with stdout. Plain text is accepted too.
+TOOL_RESULT=$(echo "$INPUT" | jq -r '(.tool_response // .tool_result // "") | if type == "object" then (.stdout // "") else tostring end')
 
 case "$AB_CMD" in
   open)
@@ -75,7 +76,7 @@ case "$AB_CMD" in
     echo "{\"ts\":\"${TS}\",\"cmd\":\"open\",\"url\":\"${URL}\"}" >> "$LOG_FILE"
     ;;
   snapshot)
-    ELEMENT_COUNT=$(echo "$TOOL_RESULT" | grep -c '\[ref=' 2>/dev/null || echo "0")
+    ELEMENT_COUNT=$(echo "$TOOL_RESULT" | grep -c '\[ref=' || true)
     CURRENT_URL=$(agent-browser get url 2>/dev/null || echo "unknown")
     echo "{\"ts\":\"${TS}\",\"cmd\":\"snapshot\",\"elements\":${ELEMENT_COUNT},\"url\":\"${CURRENT_URL}\"}" >> "$LOG_FILE"
     ;;

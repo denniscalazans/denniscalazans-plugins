@@ -34,6 +34,7 @@ See the "When to Create a New Plugin" section in `.claude/CLAUDE.md` for the cri
 ```bash
 npm install
 npm test
+npm run validate   # needs the claude command
 ```
 
 

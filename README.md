@@ -17,19 +17,21 @@ Take what's useful, ignore what isn't.
 ## Installation
 
 ```bash
-/plugins marketplace add denniscalazans/denniscalazans-plugins
-/plugins install dc@denniscalazans-plugins
-/plugins install forge@denniscalazans-plugins
-/plugins install integrations@denniscalazans-plugins
-/plugins install code-quality@denniscalazans-plugins
-/plugins install browser@denniscalazans-plugins
-/plugins install cli@denniscalazans-plugins
+/plugin marketplace add denniscalazans/denniscalazans-plugins
+/plugin install dc@denniscalazans-plugins
+/plugin install forge@denniscalazans-plugins
+/plugin install integrations@denniscalazans-plugins
+/plugin install code-quality@denniscalazans-plugins
+/plugin install browser@denniscalazans-plugins
+/plugin install cli@denniscalazans-plugins
 ```
 
 
 ## Plugins
 
 ### dc — Brain Round Trip
+
+Full guide: [`plugins/dc`](plugins/dc/README.md)
 
 The bridge between your brain and AI: decode messy input, stress-test ideas, distill insights back.
 These work as a pipeline: **brief** decodes messy input → **grill** stress-tests the plan → **distill** produces clean output.
@@ -49,6 +51,8 @@ These work as a pipeline: **brief** decodes messy input → **grill** stress-tes
 
 ### code-quality — SonarQube Integration
 
+Full guide: [`plugins/code-quality`](plugins/code-quality/README.md)
+
 SonarQube-driven code quality workflows via MCP.
 
 | Command | What it does |
@@ -67,6 +71,8 @@ SonarQube-driven code quality workflows via MCP.
 
 ### browser — Unified Browser Automation
 
+Full guide: [`plugins/browser`](plugins/browser/README.md)
+
 Context-efficient browser automation combining [agent-browser](https://github.com/anthropics/agent-browser) for lightweight exploration with Playwright for Retina recording — both on a shared Chrome session.
 
 | Command | What it does |
@@ -83,11 +89,13 @@ Context-efficient browser automation combining [agent-browser](https://github.co
 
 **Install:**
 ```bash
-/plugins install browser@denniscalazans-plugins
+/plugin install browser@denniscalazans-plugins
 ```
 
 
 ### forge — Codebase Support
+
+Full guide: [`plugins/forge`](plugins/forge/README.md)
 
 Everything code-specific: start a task clean, investigate before implementing, run the adversarial pipeline, finish by cleaning up.
 
@@ -107,11 +115,13 @@ Everything code-specific: start a task clean, investigate before implementing, r
 
 **Install:**
 ```bash
-/plugins install forge@denniscalazans-plugins
+/plugin install forge@denniscalazans-plugins
 ```
 
 
 ### integrations — External Services
+
+Full guide: [`plugins/integrations`](plugins/integrations/README.md)
 
 Connectors for external services.
 
@@ -122,11 +132,13 @@ Connectors for external services.
 
 **Install:**
 ```bash
-/plugins install integrations@denniscalazans-plugins
+/plugin install integrations@denniscalazans-plugins
 ```
 
 
 ### cli — Learn Any CLI, Turn It Into a Skill
+
+Full guide: [`plugins/cli`](plugins/cli/README.md)
 
 A two-skill workflow for teaching Claude any command-line tool and converting that knowledge into a reusable, version-aware skill.
 
@@ -139,7 +151,7 @@ The per-tool skills that `cli-as-skill` generates ship with a `scripts/preflight
 
 **Install:**
 ```bash
-/plugins install cli@denniscalazans-plugins
+/plugin install cli@denniscalazans-plugins
 ```
 
 
