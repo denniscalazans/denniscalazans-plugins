@@ -79,7 +79,9 @@ Use the verb.
 
 - "transtorno do déficit de atenção com hiperatividade (TDAH)", then "TDAH" alone.
 
-**Dates with the month in words.** "3 de junho de 2026", never "03/06/2026", because the numeric form reads two ways.
+**Dates with one reading.** In a sentence: "3 de junho de 2026". In a table, a list, a record or a file name: "2026-06-03". Never "03/06/2026", because that form reads two ways.
+
+**The three states of a resolved doubt** (Rule 10): "verificado por IA", "deduzido por IA", "não resolvido".
 
 **Numbers with a word anchor.** Round when the exact value is not the point, and say what the number means.
 

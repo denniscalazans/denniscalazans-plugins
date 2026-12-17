@@ -110,7 +110,7 @@ This is about the form, never about the content (Rule 10): keep every idea, numb
 Keep the exact value when it is the point.
 Decimal point, as the reader expects: "4.6", not "4,6".
 
-**Dates in words.** "3 June 2026" or "June 3, 2026", never "03/06/2026", because that form reads two ways across countries.
+**Dates with one reading.** In a sentence: "3 June 2026" or "June 3, 2026". In a table, a list, a record or a file name: "2026-06-03". Never "03/06/2026", because that form reads two ways across countries.
 
 ## Markers the lint looks for, in English
 

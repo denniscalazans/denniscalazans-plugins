@@ -99,6 +99,8 @@ Run `node scripts/check_mermaid.cjs page.html` before you deliver (setup: `npm i
 
 ## 5. Risk as a natural frequency: the icon array (Rule 7)
 
+In Markdown, draw a 10-by-10 grid of ● and ○ inside a code block, with its "How to read" line. In HTML, use the snippet below.
+
 A health risk is shown as a grid of 100 figures with the affected ones filled in, never as a relative risk alone.
 The element carries the numbers in `data-n` and `data-of`, and the script draws the dots and writes the label for screen readers.
 

@@ -1067,7 +1067,8 @@ class SkillBodySize(unittest.TestCase):
     lists to references/lint.md and shortened the closing section, to about 6,090 words;
     changes 17 and 18 (attribution examples, the sixth label, coherence fixes) brought it
     to about 6,250, and changes 20 and 21 (visuals and ten page habits that are method,
-    added on 2 November 2026) add about 800 more. The ceiling is
+    added on 2 November 2026) add about 800 more. The December 2026 rules on codes and ambiguous values keep their
+    detail in references/one-reading.md. The ceiling is
     7,100. Getting near 3,600 needs a decision by the maintainer about what else
     leaves the body: candidates are the per-medium spacing list in Rule 1 (about 150
     words), the phone and HTML details of Rule 7 (about 120), and the pack paragraph of
@@ -1207,6 +1208,43 @@ class EmptyWordsWarn(unittest.TestCase):
         text = "# The cache\n\nA read cache sits in front of the database.\nIt is a robust approach at the level of the service.\n\nKey point: the cache answers first.\n"
         report = run_on_text(text, lang="en")
         self.assertEqual(len([f for f in report.findings if f.rule == "empty-word"]), 3, report.render())
+
+
+class BareCodesWarn(unittest.TestCase):
+    """A code is jargon: its plain name comes first (Rule 5)."""
+
+    def hits(self, sentence, rule="bare-code"):
+        text = f"# The invoice\n\n{sentence}\n\nKey point: the invoice has two rows.\n"
+        return [f for f in run_on_text(text, lang="en").findings if f.rule == rule]
+
+    def test_bare_codes_warn_once_each(self):
+        found = self.hits("The rows are ABC1 160.00 and XYZ5 3.00, and ABC1 comes first.")
+        self.assertEqual([f.level for f in found], ["warning", "warning"])
+
+    def test_named_codes_pass(self):
+        self.assertEqual(self.hits("The service charge (ABC1) is 160.00, and ABC1 comes first."), [])
+        self.assertEqual(self.hits("ABC1 (service charge) is 160.00."), [])
+
+    def test_another_parenthesis_does_not_hide_the_code(self):
+        self.assertEqual(len(self.hits("The invoice (the second one) has the row ABC1 160.00.")), 1)
+
+    def test_technical_tokens_and_product_names_pass(self):
+        self.assertEqual(self.hits("DuckDB reads UTF8 text and SHA256 sums, as ASD-STE100 says."), [])
+
+
+class AmbiguousDatesWarn(unittest.TestCase):
+    """A date with slashes reads two ways (Rule 10)."""
+
+    hits = BareCodesWarn.hits
+
+    def test_slash_dates_warn(self):
+        for d in ("4/6/2026", "04/06/2026", "4/6/26"):
+            self.assertEqual(len(self.hits(f"The contract starts on {d}.", "ambiguous-date")), 1, d)
+
+    def test_clear_dates_and_paths_pass(self):
+        for s in ("The contract starts on 4 June 2026.", "The start is 2026-06-04.",
+                  "The team works 24/7.", "Read https://example.com/4/6/2026/post today."):
+            self.assertEqual(self.hits(s, "ambiguous-date"), [], s)
 
 
 if __name__ == "__main__":
