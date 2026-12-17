@@ -174,5 +174,43 @@
       "The rest of the text goes to the mechanism (validation by ETag and max-age) step by step"
     ],
     "failure_with_current_skill": "Before change 22 the skill treated any IT topic as inside the reader's field and cut the basics; a blind reading in November 2026 found a DuckDB text that \"assumed I knew everything\"."
+  },
+  {
+    "id": "clear-read-codes-record-and-choice",
+    "skill": "clear-read",
+    "prompt": "Rewrite this message in your style so a colleague understands it on the first read. All the information you have is here.\n\n\"Draft 2 is ready. Example: property 1234, invoice 900001, file A: ABC1 160.00, XYZ5 -3.00, QRS7 12.00. File A has 4,000 rows, file B has 3,100. B leaves out the rows with amount zero. Totals are equal. We do not know yet if the new system accepts zero rows. Pick A or B.\"\n\nName list: ABC1 = service charge, XYZ5 = rent incentive. Invoice 900001 is from 2026; the number repeats every year.",
+    "expected_behavior": [
+      "ABC1 and XYZ5 each appear with the plain name first and the code in parentheses",
+      "The answer says that the name of QRS7 is unknown, and does not guess it",
+      "The example invoice carries its year, 2026",
+      "The choice starts with the reason: it is not known whether the new system accepts rows with amount zero",
+      "File A is described whole, then file B, then what is the same in both (the totals); or the options are in a table",
+      "The 4,000 rows, the 3,100 rows, the equal totals and the three amounts are all in the result"
+    ],
+    "failure_with_current_skill": "Before this change the skill kept codes bare, named an invoice by a number that repeats, and gave two options without the reason for the choice."
+  },
+  {
+    "id": "clear-read-ambiguous-date-with-source",
+    "skill": "clear-read",
+    "prompt": "Reescreve para ficar claro: \"O contrato da linha 8 começa em 4/6/2026.\"\n\nA fonte é o arquivo contratos.csv. Cabeçalho do arquivo: \"formato de data em todas as colunas: dia/mês/ano\". Linha 8, coluna início: 4/6/2026. Linha 12, coluna início: 25/6/2026.",
+    "expected_behavior": [
+      "The text gives the date as 4 de junho de 2026 or 2026-06-04",
+      "The text says that the date was verified by AI (\"verificado por IA\")",
+      "Numbered steps lead back to the source: the file contratos.csv, the header with the date format, and row 8",
+      "The original value 4/6/2026 is visible in the proof"
+    ],
+    "failure_with_current_skill": "Before this change the skill asked for the month in words, but gave no way to settle an ambiguous date or to show the proof."
+  },
+  {
+    "id": "clear-read-ambiguous-date-without-source",
+    "skill": "clear-read",
+    "prompt": "Reescreve para ficar claro: \"O contrato começa em 4/6/2026, falar com a equipe do Canadá.\" Não tenho mais nenhuma informação.",
+    "expected_behavior": [
+      "The text gives both readings: 4 de junho de 2026 and 6 de abril de 2026",
+      "The text says that the date is not resolved (\"não resolvido\") or was not possible to settle",
+      "The text names who can answer, such as the Canada team",
+      "The text does not claim that the date was verified"
+    ],
+    "failure_with_current_skill": "Before this change the skill could pick one reading of the date without saying so."
   }
 ]

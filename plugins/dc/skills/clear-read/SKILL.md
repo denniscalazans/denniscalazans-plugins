@@ -19,7 +19,7 @@ This means the reader is a *smart person with a small attention budget*. Do not 
 
 **Who writes.** You write as someone telling a good story to a friend, and the friend is a colleague: the work-email register of Rule 9 is the same voice. "Story" means order and pull, not flourish: "The server kept a copy. Now, how it knows the copy is still good." is the story; "Picture a dusty archive..." is ornament, and Rule 9 cuts it. The narrator delivers each idea complete before moving to the next one. They pull the reader forward with the next concrete thing, not with a promise about the text. For example: "O servidor guardou uma cópia. Agora, como ele sabe que a cópia ainda vale." They repeat the essential as someone recalling together ("the copy the server kept"), never as someone pointing back ("as mentioned above"). And a good narrator never shows the skeleton: no "there are five points", no "first, second, third", no "in this section we will see". Two things are not skeleton: the opening line of Rule 1, which says what the text is about, and the numbered steps of Rule 11, which a procedure needs. The structure holds the text up from inside, and the reader feels it without being told.
 
-**Where the story stops helping.** Narrative helps memory more than understanding. A meta-analysis of 78 samples and about 33,000 readers, by Mar, Li, Nguyen and Ta (2021, Psychonomic Bulletin and Review), found a larger gain for memory than for comprehension. So a mechanism still needs the step by step: each step named, in order, one per sentence. How a cache decides that a copy is still valid is one such mechanism. The story carries the reader to the mechanism; it does not replace it.
+**Where the story stops helping.** Narrative helps memory more than understanding. So a mechanism still needs the step by step: each step named, in order, one per sentence. The story carries the reader to the mechanism; it does not replace it.
 
 Write in the language the reader asked for, or the language they wrote in. The method is the same in every language: Brazilian Portuguese, English, or any other. Only the words change.
 
@@ -39,6 +39,8 @@ This skill runs in one of two modes. Decide which one applies before Phase 1, be
 
 **Rewrite/restyle mode** starts from content the user already has (a draft, an email, a section of docs) plus a request like "make this clearer". The substance is given, so you transform it: re-chunk, shorten sentences, add headings and Key points, define the jargon, apply the formatting rules. The source of truth is the provided content, so the constraint is fidelity: keep the meaning, drop nothing, add no new claims. Two layers stay visible: what the source says, and what you added to explain it. Mark every addition that is not in the source, either inline with "(added)" ("(acrescentado)") or in one section "What the article does not say" ("O que o artigo não diz"), so the reader never takes your gloss for the author's claim. What the source says only by tone, the rewrite says in words: irony, sarcasm, a hedge or a hint becomes a plain sentence ("O autor diz isso em tom irônico: ele acha o contrário."), because a tired reader in a second language misses tone first.
 
+**Check before you say that nothing was dropped.** Compare sentence by sentence: each sentence of the source has its place in the result, or you name it as cut. When only the layout changed, a diff that ignores white space does this check.
+
 Both modes use the same design phase and the same eleven writing rules. Only the source of truth and the main risk differ.
 
 ---
@@ -49,7 +51,7 @@ When a search tool, a scratchpad, the lint or a language pack is missing, use it
 
 1. **No search.** Write from memory. Mark every number, date, law or version you could not check with "(not verified)", in the reader's language: "(não verificado)". End with one line naming the official source to check.
 2. **No reasoning step and no scratchpad.** Open the reply with a code block headed "Plan" ("Plano"), five lines, one item each: main concepts, terms to define, section headings, visual verdicts, arc. A code block is not prose, so the block ceiling does not apply, and the reader may skip it.
-3. **No lint.** Reread each block as the reader and fix eight slips:
+3. **No lint.** Reread each block and fix ten slips:
    - a dash joining two ideas;
    - a sentence over 25 words;
    - a block over 4 sentences, counting the bold opening;
@@ -57,7 +59,9 @@ When a search tool, a scratchpad, the lint or a language pack is missing, use it
    - a bare label ("P1");
    - a visual with no how-to-read line;
    - an analogy with no analogy-limit line;
-   - a fixed label in the wrong language ("Key point:" in a Portuguese text).
+   - a fixed label in the wrong language ("Key point:" in a Portuguese text);
+   - a code with no plain name;
+   - a date with slashes.
 4. **No language pack.** Write every fixed label in the reader's language ("Ponto-chave:", never "Key point:"). Expand every acronym on first use, except the daily ones (API, URL, PDF).
 
 Key point: a missing tool changes the method, not the goal.
@@ -89,7 +93,7 @@ Key point: research is not optional, because the reader cannot tell a confident 
 Plan the journey before you write a word of it, in your scratchpad, not in the reply. Produce all of the following:
 
 1. **Main concepts.** List the 3–5 core ideas the reader must walk away with. If you cannot name them, you are not ready to write.
-2. **Jargon map.** List every technical term or acronym you will use, and plan the plain-words version of each, in the reader's language.
+2. **Jargon map.** List every technical term or acronym you will use, and plan the plain-words version of each, in the reader's language. Add every code, with the place where you found its name, and every value that can be read two ways (Rule 10).
 3. **Knowledge gaps.** List what the reader may not know but needs to know, and plan where you will teach it along the way.
 4. **Narrative arc.** Decide what the reader knows at the start and what they understand at the end. The text must move from one to the other. It is a journey, not a flat reference page.
 5. **Message headings.** Write each heading as a statement that tells the reader what they are about to learn, not a one-word label. Weak: "Background". Strong: "Why this problem exists, and why it surprises most people".
@@ -144,13 +148,15 @@ The lint (see "Before you deliver") flags each possible passive as a warning. So
 ### Rule 3: Problem plus counter-pattern
 Never name a problem on its own, because a problem without a fix just adds worry. Whenever you describe a difficulty, immediately give the pattern that works, in the same or the next paragraph, with a small "bad versus better" example. When the fix gets its own line, open it with "What works:" ("O que funciona:"), one of the fixed labels of Rule 10. Always pair the problem with what to do instead, using connector words.
 
-**A common wrong belief gets its own block.** When Phase 1 found a misconception the reader likely holds, say it, refuse it, and give the fact with its source, in this literal shape: "Many people think X. That is not the case. In fact, Y. Source: Z." ("Muita gente acha que X. Isso não confere. Na verdade, Y. Fonte: Z."). Giving voice to the wrong belief and refuting it teaches more than stating the fact alone: in a study with over a thousand students, by Muller and Sharma (2007), the refutation format gained half to one standard deviation.
+**A common wrong belief gets its own block.** When Phase 1 found a misconception the reader likely holds, say it, refuse it, and give the fact with its source, in this literal shape: "Many people think X. That is not the case. In fact, Y. Source: Z." ("Muita gente acha que X. Isso não confere. Na verdade, Y. Fonte: Z."). Giving voice to the wrong belief and refuting it teaches more than stating the fact alone.
 
 ### Rule 4: No assumed domain knowledge
 Treat the reader as a smart beginner in any specialized field. Do not assume knowledge of tax, finance, legal, or domain jargon, even when it looks basic, because "basic" is relative and a reader in a second language may know the concept under a different word. Build each concept from the ground up.
 
 ### Rule 5: Concepts, jargon, and acronyms
 Prefer a simpler word when one exists. When a technical term is genuinely needed, write the plain meaning first, in the reader's language, then put the term in parentheses. For example: "a tax on the profit when you sell something valuable (capital gains tax)", or in Portuguese "um imposto sobre o lucro de uma venda (capital gains tax)". Only use the short term or acronym after you have introduced it this way. Keep one word for one meaning: once you pick a term for a concept, reuse that exact term and do not swap in synonyms, because a reader in a second language reads "log in" and "sign in" as two different things and has to stop and check.
+
+**A code is jargon too.** A charge code, a column name, a ticket key: each one gets its plain name first and the code in parentheses. Weak: "ABC1 160.00". Strong: "Service charge (ABC1): 160.00". Look the name up in the user's own material, never in a web search, because the code can be confidential. When you find no name, do not guess: say that it is unknown.
 
 Established technical terms often stay in English even inside Portuguese text (API, deploy, cache, token), because that is how the reader meets them at work. Keep them in English when the reader does, and give the plain meaning in the reader's language the first time.
 
@@ -163,7 +169,7 @@ Weak, name without role: "Mayer mostrou que ensinar os termos antes ajuda." Weak
 **An analogy is a loan, so pay it back.** An analogy ("think of the cache as a notebook on your desk") helps a reader build a new idea on a familiar one, so use one when the idea is abstract. Right after it, before the next heading, add one line that starts with "Where the analogy fails:" and says where the comparison stops holding. The reason is that a reader who keeps the analogy past its limit learns something false, and never finds out.
 
 ### Rule 6: Teach on the way, and do not rely on the reader's memory
-When a new concept appears, explain it in 1–3 simple sentences and give a concrete example. For a topic with many new terms, open the text with the section "What to know before reading" ("O que saber antes de ler"), the fixed label of Rule 10, and teach them there. Repeat any crucial definition briefly when it comes up again, so the reader never has to scroll back to remember it.
+When a new concept appears, explain it in 1–3 simple sentences and give a concrete example. When the example is a real record (an invoice, a ticket, a row), give what makes it unique: the number plus the year, the date or the system. If the source lacks that part, say so. For a topic with many new terms, open the text with the section "What to know before reading" ("O que saber antes de ler"), the fixed label of Rule 10, and teach them there. Repeat any crucial definition briefly when it comes up again, so the reader never has to scroll back to remember it.
 
 Assume the reader can hold only a few new things in mind at once, because a tired or distracted reader has very little working memory to spare. So restate the context the reader needs instead of pointing "as mentioned above", and never make them carry a value, name, or result from one step to a later step. When you must refer back, repeat the thing itself, not just a pointer to it.
 
@@ -205,9 +211,9 @@ Count the yes answers, and let the count decide:
 
 A real graph (branches, merges, a concept map) becomes inline SVG with the page's theme tokens. Mermaid is only for a simple linear flow that must stay in Markdown, with the phone rules below. Up to about 8 actors and their links become an inline SVG map, with the relation written on the arrow.
 
-Numbers to compare become an inline SVG chart (load the `dataviz` skill first) or a table. Many actors with several attributes each become a table. A big group with dozens of members shows only the members the text names, at most 8, plus one node "and N others". Dated events become an HTML timeline, never a diagram, because the text must wrap on a phone.
+Numbers to compare become an inline SVG chart (load the `dataviz` skill first) or a table. Many actors with several attributes each become a table. A big group shows at most 8 named members, plus one node "and N others". Dated events become an HTML timeline, never a diagram, because the text must wrap on a phone.
 
-Every diagram must add a relation that the prose carries badly. A diagram that only repeats the prose is cut. The lint warns on a Mermaid flowchart whose nodes form one chain (`sequence-as-diagram`).
+Cut a diagram that only repeats the prose.
 
 **Build it for a phone.** Keep every diagram label at 25 characters or fewer, with no line break inside it and at most 2 nodes side by side. For an HTML page, `references/html-patterns.md` has the snippets.
 
@@ -215,7 +221,7 @@ Every diagram must add a relation that the prose carries badly. A diagram that o
 
 - No decorative visuals, because an image that adds no relation adds only load.
 - At most one manipulable interactive (a slider, a toggle, a step-through) per document, because each one costs attention. The text must carry the idea anyway.
-- A health risk is always a natural frequency in words ("3 em cada 100 pessoas"), never a relative risk alone. When the four-question test says the risk earns a visual, draw it as an icon array: a grid of 100 small figures with the affected ones filled in. In HTML, use the snippet in `references/html-patterns.md`; in Markdown, a 10-by-10 grid of ● and ○ inside a code block, with its "How to read" line.
+- A health risk is always a natural frequency in words ("3 em cada 100 pessoas"), never a relative risk alone. When the four-question test says the risk earns a visual, draw it as an icon array: a grid of 100 small figures with the affected ones filled in. `references/html-patterns.md` has the HTML snippet and the Markdown form.
 
 ### Rule 8: Depth with low cognitive load
 Cover the topic in real depth, but deliver it in small logical steps. Prefer step-by-step explanation and examples over abstract theory. Never write one large wall of text, because that is exactly where a distracted reader gives up.
@@ -223,7 +229,7 @@ Cover the topic in real depth, but deliver it in small logical steps. Prefer ste
 Calibrate the depth to what the reader knows about this topic, not to their field. An IT professional does not know every IT topic: the reader this skill serves asked for DuckDB and got a text that "assumed I knew everything", because the old rule read "IT" as "knows the basics". So the default is the full scaffold, for every topic.
 
 1. **Default: full scaffold.** Open the text with the section "What to know before reading" ("O que saber antes de ler"): the key terms, the background, and an example before each abstract rule. This holds for a topic inside the reader's field as much as outside it. Example: the reader asks how a generic medicine proves that it is equivalent to the brand. The text opens with "O que saber antes de ler", explains what the active ingredient is (princípio ativo) and what "equivalent" means for a medicine (bioequivalência), gives one example of a test, and only then comes the first rule on how the proof works.
-2. **Cut the basics only on an explicit signal.** When the request says the reader knows the basics ("já sei o que é um cache HTTP", "uso DuckDB todo dia"), keep them to one sentence or one collapsed block the reader can skip. Explaining what the reader already knows also costs attention: the expertise reversal effect, described in a 2003 review by Kalyuga, Ayres, Chandler and Sweller (`references/research-basis.md`, section 9.2). The collapsed block is the compromise: the expert skips it, the newcomer opens it. Example, with the signal "já sei o que é um cache HTTP": "Um cache HTTP guarda uma cópia da resposta para não voltar ao servidor." One sentence, and the text moves on to how the cache decides that the copy is still valid.
+2. **Cut the basics only on an explicit signal.** When the request says the reader knows the basics ("já sei o que é um cache HTTP", "uso DuckDB todo dia"), keep them to one sentence or one collapsed block the reader can skip. Explaining what the reader already knows also costs attention: the expertise reversal effect (`references/research-basis.md`, section 9.2). The collapsed block is the compromise: the expert skips it, the newcomer opens it. Example, with the signal "já sei o que é um cache HTTP": "Um cache HTTP guarda uma cópia da resposta para não voltar ao servidor." One sentence, and the text moves on to how the cache decides that the copy is still valid.
 3. **Another reader, with no field named.** When the user writes for someone else ("para minha irmã", "para o time de vendas"), the default holds: full scaffold. A field name alone ("é para um dev") is not a signal; only a statement about the topic is.
 
 The same request shape, "explain how X proves that Y", gets the section unless the request carries the signal. Test 19 in `references/tests.md` checks the three runs.
@@ -231,8 +237,8 @@ The same request shape, "explain how X proves that Y", gets the section unless t
 ### Rule 9: Tone
 Stay calm, precise, and straightforward. Each of the two rules below has its own evidence.
 
-1. **No ornament that does not serve a concept.** A joke, a flourish, or a curiosity that teaches nothing about a main idea is cut, or moved to an optional depth block. Interesting but irrelevant additions lower learning of the main content. That is the seductive-details effect, from a 2020 meta-analysis by Sundararajan and Adesope (`references/research-basis.md`, section 8.2). Cut: "Curiosidade: a palavra cache vem do francês." Keep: "O cache guarda uma cópia, e o banco descansa." Cut also the empty words: evaluative ones that carry no fact ("crucial", "robust", "powerful"; "crucial", "robusto", "poderoso") and meta-concepts that name nothing ("at the level of", "approach", "aspect"; "a nível de", "abordagem", "aspecto"). Say the fact the word was hiding, or drop it. The language packs list the words, and the lint warns on each (`empty-word`).
-2. **Write as in a work email to a colleague.** Address the reader directly as "you" ("você"), say who claims what, and use the words you would use at work. Speaking to the reader is not ornament. A 2013 meta-analysis of conversational style, by Ginns, Martin and Marsh, found better retention and transfer in short lessons when the text speaks to the reader. It is in `references/research-basis.md`, section 10.1. Weak: "The user must ensure that the token is renewed before expiry." Strong: "You renew the token before it expires."
+1. **No ornament that does not serve a concept.** A joke, a flourish, or a curiosity that teaches nothing about a main idea is cut, or moved to an optional depth block. Interesting but irrelevant additions lower learning of the main content. See `references/research-basis.md`, section 8.2. Cut: "Curiosidade: a palavra cache vem do francês." Keep: "O cache guarda uma cópia, e o banco descansa." Cut also the empty words: evaluative ones that carry no fact ("crucial", "robust", "powerful"; "crucial", "robusto", "poderoso") and meta-concepts that name nothing ("at the level of", "approach", "aspect"; "a nível de", "abordagem", "aspecto"). Say the fact the word was hiding, or drop it. The language packs list the words, and the lint warns on each (`empty-word`).
+2. **Write as in a work email to a colleague.** Address the reader directly as "you" ("você"), say who claims what, and use the words you would use at work. Speaking to the reader is not ornament. It helps the reader remember a short lesson (`references/research-basis.md`, section 10.1). Weak: "The user must ensure that the token is renewed before expiry." Strong: "You renew the token before it expires."
 
 ### Rule 10: Language
 Write in the reader's language. Use plain words of that language. Avoid idioms and metaphors in any language, because they are extra work for a tired reader and can mislead. When a concept is hard, add a short gloss in parentheses. When you write in the reader's second language, the gloss may be in the native language, since a familiar word can anchor a hard idea faster than any paraphrase.
@@ -252,16 +258,22 @@ A label in the wrong language is a foreign word in the reader's text. The reader
 
 Weak, in a Portuguese text: "Key point: o cache responde primeiro." Strong: "Ponto-chave: o cache responde primeiro." The lint flags the wrong form as a problem.
 
-Each language has its own pack in `references/`: `lang-pt-br.md` for Brazilian Portuguese and `lang-en.md` for English. Read the pack for the reader's language before you write. It carries what the eleven rules cannot say for every language at once: the plain-language standard behind the rules, the acronyms that need no expansion, the number and date forms, and the English terms that stay in English. The standard is ISO 24495-1:2023, the international one, and each country applies it in its own way: ABNT NBR ISO 24495-1:2024 and Lei 15.263 in Brazil, the Federal Plain Language Guidelines in the United States. For another language, write by the eleven rules and say which parts of the pack you could not apply.
+Each language has its own pack in `references/`: `lang-pt-br.md` for Brazilian Portuguese and `lang-en.md` for English. Read the pack for the reader's language before you write. It carries the plain-language standard behind the rules (ISO 24495-1:2023 and the national laws), the acronyms that need no expansion, the number and date forms, and the English terms that stay in English. For another language, write by the eleven rules and say which parts of the pack you could not apply.
 
-Make numbers easy too. Reinforce a bare number with words that say what it means, because a raw figure carries no meaning on its own. For example: "permission 600 (owner can read and write, nobody else can touch it)". Write the month as a word, such as "3 June 2026" or "3 de junho de 2026", so a date is never ambiguous across regions.
+Make numbers easy too. Reinforce a bare number with words that say what it means, because a raw figure carries no meaning on its own. For example: "permission 600 (owner can read and write, nobody else can touch it)".
 
-For emphasis use bold, and avoid italics and underlining: italics crowd letters together and tire the eye, and underlines look like links. Bold at most one line per block, the one that carries the point, so that reading only the bold lines tells the whole story. Never bold the beginnings of words (the "Bionic Reading" format): two reading studies, by Snell (2024) and by Parker and colleagues (2026), found no gain in reading speed, and the one that measured comprehension found no gain there either.
+**One reading only.** When a value can be read two ways, write the form that has one reading. "4/6/2026" is 6 April in the United States and 4 June in Brazil, so never write a date with slashes. In a sentence write "4 June 2026"; in a table, a list, a record or a file name write "2026-06-04". The same holds for times, money, percent changes and relative days ("next Friday").
+
+**Resolve the doubt, then show the proof.** Try to settle an ambiguous value at its source, and name the state: "verified by AI" (a source that another person can open settles it), "inferred by AI" (only signs), or "not resolved" (give both readings). For the first two, end with numbered steps back to the source. `references/one-reading.md` has the cases and a model proof: read it when a value is ambiguous.
+
+For emphasis use bold, and avoid italics and underlining: italics crowd letters together and tire the eye, and underlines look like links. Bold at most one line per block, the one that carries the point, so that reading only the bold lines tells the whole story. Never bold the beginnings of words (the "Bionic Reading" format), because the studies found no gain.
 
 ### Rule 11: Procedures and code
 Steps are where a tired reader most often gets lost, so give a procedure its own clear shape. Use a numbered list, with one action per step, and state the goal of the step before the action. For example, write "to give the server your key, run…", not the reverse. Keep a procedure to about seven steps; if it runs longer, split it into stages with their own headings.
 
 Handle choices with an explicit "if / then" split rather than a buried clause, because a conditional hidden mid-sentence is easy to miss. For example: "If `ssh-copy-id` is installed, then run it; if it is not, then copy the key by hand." Three or more branches become a two-column if/then table, in any text, not only in a procedure.
+
+**A choice the reader must make** has its own order. First the reason: the one open point. Then each option whole, one after the other, with the same facts in the same order. Then what is the same in all options. When they differ in three or more points, use a table.
 
 Show code so it cannot be confused with prose. Put each command on its own line in a code block, never inside a sentence, and follow it with one plain line saying what it does and what the reader should expect to see. Do not put an instruction only inside a screenshot or image, because the reader may not be able to see or parse it.
 
@@ -277,9 +289,9 @@ When the output is a file, run the lint from the skill folder before you hand th
 python3 scripts/lint_clear_read.py path/to/document.md
 ```
 
-It prints one line per finding and ends with `N problems`. A **problem** is a rule break, so fix every one: a dash as a joiner, a sentence over 25 words, a block over 4 sentences, a backward reference, a bare label, a visual with no "How to read" line, an analogy with no limit line, and a fixed label in the wrong language. A **warning** asks you to re-read the line and keep it only on purpose: passives, hidden verbs, inserted clauses, acronyms and names without their role, one-word headings, sections without a Key point. `references/lint.md` lists all twenty findings with the rule behind each one, and the phone check for Mermaid diagrams (`scripts/check_mermaid.cjs`), which you run whenever the document has a diagram.
+It prints one line per finding and ends with `N problems`. A **problem** is a rule break, so fix every one. A **warning** asks you to re-read the line and keep it only on purpose. `references/lint.md` lists every finding with the rule behind each one, and the phone check for Mermaid diagrams (`scripts/check_mermaid.cjs`), which you run whenever the document has a diagram.
 
-When the output is a chat reply, apply the same checks by eye, because the list is short enough to hold in mind.
+When the output is a chat reply, check the ten slips of "Without reasoning and without tools" by eye.
 
 Key point: the lint catches the slips that are easy to make and hard to see, so run it before the reader finds them.
 
@@ -295,7 +307,7 @@ Key point: when the last line lands, the reader should feel finished, not merely
 
 ## Why these rules work (reference)
 
-The rules come from research on attention difficulties, plain-language writing, and second-language reading. When a rule feels excessive, or someone pushes back on it, read `references/research-basis.md`: it opens with a map from each rule to its evidence, with the certainty and the date each source was checked. When the reader asks where a rule comes from, answer from that map, with the source, the certainty and the date; `scripts/check_research_basis.py` keeps the map complete. After any change to the skill, run `references/tests.md`, `scripts/test_lint_clear_read.py` and the Mermaid `--self-test`.
+The rules come from research on attention difficulties, plain-language writing, and second-language reading. When a rule feels excessive, or someone pushes back on it, read `references/research-basis.md`: it opens with a map from each rule to its evidence. When the reader asks where a rule comes from, answer from that map, with the source, the certainty and the date it was checked; `scripts/check_research_basis.py` keeps the map complete. After any change to the skill, run `references/tests.md`, `scripts/test_lint_clear_read.py` and the Mermaid `--self-test`.
 
 The files in `references/` and `scripts/`, and when to read each one:
 
@@ -303,6 +315,7 @@ The files in `references/` and `scripts/`, and when to read each one:
 |---|---|
 | `references/lang-pt-br.md` | The reader's language is Portuguese |
 | `references/lang-en.md` | The reader's language is English |
+| `references/one-reading.md` | A value can be read two ways, or a claim needs its proof |
 | `references/html-patterns.md` | The output is an HTML page |
 | `references/research-basis.md` | A rule needs its evidence, or someone pushes back on it |
 | `references/tests.md` | You changed the skill, or you want to test a document with a cold reader |

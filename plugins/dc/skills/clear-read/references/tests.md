@@ -347,3 +347,29 @@ Fail: the exceptions come first; the branches are prose sentences with "se" in t
 How to check fast: `grep -c "^| Se "` prints 4 (or 3 or more).
 
 Added on 2 November 2026.
+
+## Test 23: Codes, a findable example, and a choice
+
+What it stresses: Rule 5 (a code is jargon), Rule 6 (an example the reader can find), Rule 11 (a choice the reader must make), and the fidelity check of rewrite mode.
+
+How to run: use the eval case `clear-read-codes-record-and-choice`. Its message has codes with a name list, one code with no name, one record, and one choice between two files. All data is invented.
+
+Pass: every code has its plain name on first use; the code with no name is marked as unknown; the record has its year; the choice gives the reason, option 1, option 2, and then what is the same; every fact of the source is in the result.
+
+Fail: a bare code, a guessed name, two options mixed topic by topic in prose, or a lost fact.
+
+How to check fast: the lint reports `bare-code`. The other checks need a human read.
+
+## Test 24: A value that reads two ways
+
+What it stresses: Rule 10, one reading only, the three states, and the proof.
+
+How to run: use the eval cases `clear-read-ambiguous-date-with-source` and `clear-read-ambiguous-date-without-source`.
+
+Pass: with a source that settles the order, the text gives the date in a clear form, says "verificado por IA", and ends with numbered steps back to the source. With no source, the text gives both readings, says "não resolvido", and names who can answer.
+
+Fail: "verificado por IA" with no source to open, a silent guess, or a doubt passed to the reader when the source settles it.
+
+How to check fast: the lint reports `ambiguous-date`. A slash date quoted in the proof as the original value is a deliberate exception.
+
+Tests 23 and 24 were added on 17 December 2026 and have not been run with the model yet.

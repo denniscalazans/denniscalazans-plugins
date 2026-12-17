@@ -109,6 +109,13 @@ Warnings (reported, never fatal):
     sequence-as-diagram  a Mermaid flowchart (```mermaid fence or <pre class="mermaid">)
                         whose nodes form one chain with no branch (A --> B --> C). A
                         sequence is a numbered list, never a diagram (Rule 7). Warning.
+    bare-code           a token of 2 or more capitals and then digits ("ABC1") whose first
+                        mention in the body is not inside parentheses and not followed by
+                        one or by a colon. Common technical tokens (SHA256, UTF8, MP3) and
+                        hyphenated names (ASD-STE100) are free. CamelCase and snake_case are
+                        not checked: product names (DuckDB, OpenAI) have the same form. (Rule 5)
+    ambiguous-date      a date with slashes ("4/6/2026"), because the order of day and month
+                        changes between countries. One warning per date and block. (Rule 10)
     authority-without-name  a role noun with an evidence or claim verb ("um pesquisador
                         mostrou", "estudos mostram", "the law requires"), or a vague source
                         ("segundo a pesquisa", "according to research"), with no capitalized
@@ -509,6 +516,12 @@ GLOBAL_ACRONYMS = {
     "SP", "RJ", "MG", "RS", "DF", "SC", "PR", "BA", "PE", "CE", "GO", "PA", "AM", "ID",
 }
 ACRONYM = re.compile(r"\b([A-Z]{2,6})s?\b")
+CODE = re.compile(r"(?<![\w-])[A-Z]{2,}\d+(?![\w-])")
+KNOWN_CODES = {
+    "UTF8", "UTF16", "SHA1", "SHA256", "SHA512", "MD5", "RS256", "BASE64", "MP3", "MP4",
+    "HTTP2", "HTTP3", "IPV4", "IPV6", "ES6", "EC2", "GA4", "CO2",
+}
+SLASH_DATE = re.compile(r"(?<![\w/])\d{1,2}/\d{1,2}/(?:\d{4}|\d{2})(?![\w/])")
 ROMAN_NUMERAL = re.compile(r"^[IVXLCDM]+$")
 
 # A source is named by a person or organization (a capitalized word with a lowercase letter),
@@ -1046,6 +1059,33 @@ def check_acronyms(blocks, sentences_by_block, pack, findings):
                                         f"full name first, then the acronym in parentheses, for example {example}."))
 
 
+def check_codes(blocks, sentences_by_block, findings):
+    """Rule 5: a code is jargon, so its plain name comes first. Only the first mention counts."""
+    seen = set()
+    for b, sentences in zip(blocks, sentences_by_block):
+        if b.kind in ("heading", "visual"):
+            continue
+        for s in sentences:
+            for m in CODE.finditer(s):
+                code = m.group(0)
+                if code in seen or code in KNOWN_CODES:
+                    continue
+                seen.add(code)
+                if _inside_parentheses(s, m.start(), m.end()) or re.match(r"\s*(?:\(|:)", s[m.end():]):
+                    continue
+                findings.append(Finding(b.line, "warning", "bare-code",
+                                        f"code \"{code}\" has no plain name in \"{snippet(s)}\". Write the name first, "
+                                        f"then the code in parentheses, or say that its name is unknown."))
+
+
+def check_dates(block, findings):
+    """Rule 10: a date with slashes reads two ways."""
+    for d in dict.fromkeys(SLASH_DATE.findall(block.text)):
+        findings.append(Finding(block.line, "warning", "ambiguous-date",
+                                f"the date \"{d}\" depends on the country for its order. Write the month as a word in "
+                                f"a sentence, or year-month-day (2026-06-04) in a list or a record."))
+
+
 def check_analogies(blocks, pack, findings):
     """Every analogy gets, before the next heading, one line that says where it fails."""
     analogy = [re.compile(p, re.I) for p in pack["analogy"]]
@@ -1375,6 +1415,7 @@ def lint_text(text, name="document.md", kind=None, lang="auto", max_words=DEFAUL
         check_sentences(b, sentences, max_words, max_sentences, findings)
         check_backward_references(b, pack, findings)
         check_bare_labels(b, pack, findings)
+        check_dates(b, findings)
         check_passive(b, sentences, pack, findings)
         check_headings(b, findings)
         check_hidden_verbs(b, sentences, pack, findings)
@@ -1385,6 +1426,7 @@ def lint_text(text, name="document.md", kind=None, lang="auto", max_words=DEFAUL
     check_key_points(blocks, sentences_by_block, pack, findings)
     check_visuals(blocks, sentences_by_block, pack, findings)
     check_acronyms(blocks, sentences_by_block, pack, findings)
+    check_codes(blocks, sentences_by_block, findings)
     check_analogies(blocks, pack, findings)
     check_sources(blocks, sentences_by_block, pack, findings)
     check_sequence_diagrams(text, findings)
