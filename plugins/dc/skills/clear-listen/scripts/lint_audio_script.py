@@ -30,7 +30,9 @@ MAX_WORDS = 20
 PART_CHARS = 4800          # about 5 minutes at 160 words per minute
 SINGLE_MAX_WORDS = 700     # a single-part audio (about 4 minutes) needs no part markers
 CLOSING = "\x00closing"
-BACK = r"\b(como (eu )?(disse|vimos|falei|mencion\w+)|acima|anteriormente|o (primeiro|segundo|terceiro) (ponto|item)|as (I|we) (said|saw)|as mentioned|above)\b"
+# "acima" and "above" point back only when used alone. Followed by a preposition or
+# an article ("acima do preço", "acima de cem", "above the price") they compare.
+BACK = r"\b(como (eu )?(disse|vimos|falei|mencion\w+)|acima(?!\s+(de|do|da|dos|das|disso|dessa|desse)\b)|anteriormente|o (primeiro|segundo|terceiro) (ponto|item)|as (I|we) (said|saw)|as mentioned|above(?!\s+(the|a|an|all|average|zero)\b))\b"
 PART = re.compile(r"\b(Parte|Part) (\d+|\w+) (de|of) (\d+|\w+)\b", re.I)
 CLOSING_RECALL = re.compile(r"\b(sem voltar|without going back)\b", re.I)  # Rule 6, the proven part
 TAG = re.compile(r"\[([^\]]*)\]")

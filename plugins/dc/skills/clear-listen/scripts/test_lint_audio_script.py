@@ -168,6 +168,22 @@ class ExistingChecks(unittest.TestCase):
         text = swap(CLEAN, "Isso não confere.", "Como eu disse, isso não confere.")
         self.assertEqual(len(only(lint.lint(text), "backward reference")), 1)
 
+    def test_7b_acima_as_backward_reference(self):
+        for phrase in ("O ponto acima não confere.", "Como dito acima, isso não confere.", "Acima, isso não confere."):
+            text = swap(CLEAN, "Isso não confere.", phrase)
+            self.assertEqual(len(only(lint.lint(text), "backward reference")), 1, phrase)
+
+    def test_7c_acima_de_is_a_comparison_not_a_reference(self):
+        for phrase in ("O teto fica muito acima do preço real.", "O valor fica acima de cem reais.", "Fica acima da média."):
+            text = swap(CLEAN, "Isso não confere.", phrase)
+            self.assertEqual(only(lint.lint(text), "backward reference"), [], phrase)
+
+    def test_7d_above_the_is_a_comparison_not_a_reference(self):
+        text = swap(CLEAN, "Isso não confere.", "The ceiling sits far above the real price.")
+        self.assertEqual(only(lint.lint(text), "backward reference"), [])
+        text = swap(CLEAN, "Isso não confere.", "As shown above, this is wrong.")
+        self.assertEqual(len(only(lint.lint(text), "backward reference")), 1)
+
     def test_8_long_script_without_part_markers(self):
         line = "Esta frase enche o roteiro sem dizer nada de novo.\n"
         text = line * 100 + "Qual foi o ponto?\n"
