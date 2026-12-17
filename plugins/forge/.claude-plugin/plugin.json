@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "description": "Codebase support toolkit: task lifecycle, codebase investigation, and adversarial implementation pipeline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Dennis Calazans"
   },
